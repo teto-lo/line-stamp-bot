@@ -1,0 +1,32 @@
+stable_diffusion:
+  model_path: "runwayml/stable-diffusion-v1-5"
+  steps: 30
+  cfg_scale: 7.5
+  width: 512
+  height: 512
+  scheduler: "DPM++ 2M Karras"
+  device: "cuda"
+  dtype: "float16"
+
+rembg:
+  model: "u2net"
+  alpha_matting: true
+  alpha_matting_foreground_threshold: 240
+  alpha_matting_background_threshold: 10
+  alpha_matting_erode_size: 10
+
+image:
+  sticker_size: [370, 320]
+  main_size: [240, 240]
+  tab_size: [96, 74]
+  max_file_size: 1000000  # 1MB in bytes
+  format: "PNG"
+
+output:
+  base_dir: "output"
+  raw_dir: "output/raw"
+  processed_dir: "output/processed"
+  packages_dir: "output/packages"
+
+gemini:
+  model_name: "gemini-2.0-flash-exp"
